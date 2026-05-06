@@ -1,0 +1,113 @@
+<div class="cit-page">
+
+  <!-- Banner -->
+  <div class="cit-banner">
+    <div>
+      <h2><i class="bi bi-box-seam me-2"></i>Trabajos</h2>
+      <p>Gestiona las cargas y solicitudes de transporte</p>
+    </div>
+    <button class="btn-cit btn-cit-light" (click)="NuevoTrabajo()">
+      <i class="bi bi-file-earmark-plus"></i> Nuevo Trabajo
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div class="d-flex justify-content-center py-5" *ngIf="isLoading">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <div class="cit-empty" *ngIf="!isLoading && VectorTrabajo.length === 0">
+    <i class="bi bi-box-seam cit-empty-icon"></i>
+    <h5>No hay trabajos registrados</h5>
+    <p>Aún no se han creado solicitudes de transporte.</p>
+    <button class="btn btn-cit btn-cit-primary mt-2" (click)="NuevoTrabajo()">
+      <i class="bi bi-file-earmark-plus me-1"></i> Crear primer trabajo
+    </button>
+  </div>
+
+  <!-- Table card -->
+  <div class="cit-card" *ngIf="!isLoading && VectorTrabajo.length > 0">
+    <div class="table-responsive">
+      <table class="table cit-table mb-0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Transportista</th>
+            <th>Origen</th>
+            <th>Destino</th>
+            <th>Recogida</th>
+            <th>Entrega</th>
+            <th>Camión</th>
+            <th>Peso (Ton)</th>
+            <th>Comestibles</th>
+            <th>Estibas</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let tr of VectorTrabajo">
+            <td>{{tr.idTrabajo}}</td>
+            <td>{{tr.idCliente}}</td>
+            <td>{{tr.idTransportista}}</td>
+            <td>{{tr.lugarOrigen}}</td>
+            <td>{{tr.lugarDestino}}</td>
+            <td>{{tr.fechaRecogida | date:'dd/MM/yyyy HH:mm'}}</td>
+            <td>{{tr.fechaEntrega | date:'dd/MM/yyyy HH:mm'}}</td>
+            <td>{{tr.TipoCamionRequerido}}</td>
+            <td>{{tr.PesoCarga}}</td>
+            <td>
+              <span class="badge rounded-pill"
+                [ngClass]="tr.TransporteComestibles ? 'bg-success' : 'bg-secondary'">
+                {{tr.TransporteComestibles ? 'Sí' : 'No'}}
+              </span>
+            </td>
+            <td>
+              <span class="badge rounded-pill"
+                [ngClass]="tr.Estibas ? 'bg-success' : 'bg-secondary'">
+                {{tr.Estibas ? 'Sí' : 'No'}}
+              </span>
+            </td>
+            <td>
+              <button class="btn btn-cit btn-cit-warning me-1" (click)="EditarTrabajo(tr)">
+                <i class="bi bi-pencil-square"></i> Editar
+              </button>
+              <button class="btn btn-cit btn-cit-danger" (click)="EliminarTrabajo(tr)">
+                <i class="bi bi-trash3"></i> Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="modalTrabajo" #modalTrabajo data-bs-backdrop="static" data-bs-keyboard="false"
+  tabindex="-1" aria-labelledby="modalTrabajoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="modalTrabajoLabel">
+          <i class="bi bi-box-seam me-2"></i>
+          {{isNew ? 'Nuevo' : 'Editar'}} Trabajo {{this.trabajoSeleccionado?.idTrabajo}}
+        </h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <app-cu-trabajo [trabajo]="trabajoSeleccionado"></app-cu-trabajo>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-cit btn-cit-primary" (click)="GuardarTrabajo()">
+          <i class="bi bi-check-lg me-1"></i> Guardar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,98 @@
+<nav class="cit-navbar">
+  <div class="cit-nav-inner">
+
+    <!-- Brand -->
+    <a routerLink="/home" class="cit-nav-brand">
+      <img src="assets/img/main-icon.png" alt="CIT" class="cit-nav-logo" />
+      <span class="cit-nav-title">CIT</span>
+    </a>
+
+    <!-- Desktop links (visible lg+) -->
+    <ul class="cit-nav-links">
+      <li>
+        <a routerLink="/home" routerLinkActive="cit-nav-active"
+           [routerLinkActiveOptions]="{exact:true}">
+          <i class="bi bi-house-door"></i> Inicio
+        </a>
+      </li>
+      <li>
+        <a routerLink="/clientes" routerLinkActive="cit-nav-active">
+          <i class="bi bi-people"></i> Clientes
+        </a>
+      </li>
+      <li>
+        <a routerLink="/trabajo" routerLinkActive="cit-nav-active">
+          <i class="bi bi-briefcase"></i> Trabajos
+        </a>
+      </li>
+      <li>
+        <a routerLink="/transportista" routerLinkActive="cit-nav-active">
+          <i class="bi bi-truck"></i> Transportistas
+        </a>
+      </li>
+      <li>
+        <a routerLink="/trabajo/match" routerLinkActive="cit-nav-active" class="cit-nav-cta">
+          <i class="bi bi-search"></i> Encuentra Trabajo
+        </a>
+      </li>
+    </ul>
+
+    <!-- Right side -->
+    <div class="cit-nav-right">
+      <div class="cit-nav-user" title="Mi perfil">
+        <img src="assets/icons/user.svg" alt="Perfil" />
+      </div>
+      <button class="cit-nav-burger" type="button"
+        data-bs-toggle="offcanvas" data-bs-target="#citMobileNav"
+        aria-controls="citMobileNav" aria-label="Abrir menú">
+        <i class="bi bi-list"></i>
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Mobile / tablet offcanvas -->
+<div class="offcanvas offcanvas-end cit-offcanvas" tabindex="-1" id="citMobileNav"
+  aria-labelledby="citMobileNavLabel">
+  <div class="offcanvas-header">
+    <div class="d-flex align-items-center gap-2">
+      <img src="assets/img/main-icon.png" alt="CIT" style="height:26px;" />
+      <span class="offcanvas-title" id="citMobileNavLabel">CIT</span>
+    </div>
+    <button type="button" class="btn-close btn-close-white"
+      data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="cit-mobile-nav">
+      <li>
+        <a routerLink="/home" routerLinkActive="active"
+           [routerLinkActiveOptions]="{exact:true}"
+           data-bs-dismiss="offcanvas">
+          <i class="bi bi-house-door"></i> Inicio
+        </a>
+      </li>
+      <li>
+        <a routerLink="/clientes" routerLinkActive="active" data-bs-dismiss="offcanvas">
+          <i class="bi bi-people"></i> Clientes
+        </a>
+      </li>
+      <li>
+        <a routerLink="/trabajo" routerLinkActive="active" data-bs-dismiss="offcanvas">
+          <i class="bi bi-briefcase"></i> Trabajos
+        </a>
+      </li>
+      <li>
+        <a routerLink="/transportista" routerLinkActive="active" data-bs-dismiss="offcanvas">
+          <i class="bi bi-truck"></i> Transportistas
+        </a>
+      </li>
+      <li>
+        <a routerLink="/trabajo/match" routerLinkActive="active"
+           data-bs-dismiss="offcanvas" class="cit-mobile-cta">
+          <i class="bi bi-search"></i> Encuentra tu Trabajo
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>

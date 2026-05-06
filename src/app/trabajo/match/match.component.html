@@ -1,0 +1,136 @@
+<div class="cit-page">
+
+  <!-- Banner -->
+  <div class="cit-banner">
+    <div>
+      <h2><i class="bi bi-search me-2"></i>Encuentra tu Trabajo Ideal</h2>
+      <p>Trabajos disponibles que coinciden con tu perfil de transportista</p>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="vectorMatch.length === 0">
+    <i class="bi bi-inbox empty-icon"></i>
+    <h5>No hay trabajos disponibles</h5>
+    <p>Vuelve más tarde para ver nuevas oportunidades</p>
+  </div>
+
+  <!-- Job cards grid -->
+  <div class="row g-3">
+    <div class="col-lg-4 col-md-6 col-12" *ngFor="let mt of vectorMatch">
+      <div class="job-card">
+
+        <div class="job-card-header">
+          <div class="job-icon-circle">
+            <i class="bi bi-truck"></i>
+          </div>
+          <div class="job-header-info">
+            <h6 class="job-title">Trabajo Disponible</h6>
+            <span class="job-id">ID: {{mt.idTrabajo}}</span>
+          </div>
+          <span class="job-status-badge">Disponible</span>
+        </div>
+
+        <div class="job-route">
+          <div class="route-point">
+            <i class="bi bi-geo-alt-fill origin-dot"></i>
+            <div>
+              <span class="route-label">Origen</span>
+              <span class="route-value">{{mt.lugarOrigen}}</span>
+            </div>
+          </div>
+          <div class="route-line"></div>
+          <div class="route-point">
+            <i class="bi bi-geo-alt-fill destination-dot"></i>
+            <div>
+              <span class="route-label">Destino</span>
+              <span class="route-value">{{mt.lugarDestino}}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="job-meta">
+          <div class="job-meta-item">
+            <i class="bi bi-person"></i>
+            <span>Cliente #{{mt.idCliente}}</span>
+          </div>
+          <div class="job-meta-item" *ngIf="mt.PesoCarga">
+            <i class="bi bi-box-seam"></i>
+            <span>{{mt.PesoCarga}} Ton</span>
+          </div>
+        </div>
+
+        <div class="job-card-footer">
+          <button (click)="verMas(mt)" class="btn btn-cit btn-cit-primary w-100">
+            <i class="bi bi-eye me-1"></i> Ver más detalles
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+<div class="clear"></div>
+
+<!-- Modal -->
+<div class="modal fade" id="modalMatch" #modalMatch data-bs-backdrop="static" data-bs-keyboard="false"
+  tabindex="-1" aria-labelledby="modalMatchLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="modalMatchLabel">
+          <i class="bi bi-clipboard-check me-2"></i>
+          Trabajo #{{this._trabajoSeleccionado?.idTrabajo}}
+        </h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-list">
+          <div class="detail-row">
+            <span class="detail-label"><i class="bi bi-person me-1"></i>ID Cliente</span>
+            <span class="detail-value">{{_trabajoSeleccionado?.idCliente}}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><i class="bi bi-hash me-1"></i>ID Trabajo</span>
+            <span class="detail-value">{{_trabajoSeleccionado?.idTrabajo}}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><i class="bi bi-calendar me-1"></i>Fecha Recogida</span>
+            <span class="detail-value">{{_trabajoSeleccionado?.fechaRecogida | date:'dd/MM/yyyy HH:mm'}}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><i class="bi bi-calendar-check me-1"></i>Fecha Entrega</span>
+            <span class="detail-value">{{_trabajoSeleccionado?.fechaEntrega | date:'dd/MM/yyyy HH:mm'}}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><i class="bi bi-geo-alt me-1"></i>Origen</span>
+            <span class="detail-value">{{_trabajoSeleccionado?.lugarOrigen}}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><i class="bi bi-geo-alt-fill me-1"></i>Destino</span>
+            <span class="detail-value">{{_trabajoSeleccionado?.lugarDestino}}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><i class="bi bi-box-seam me-1"></i>Peso</span>
+            <span class="detail-value">{{_trabajoSeleccionado?.PesoCarga}} Ton</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><i class="bi bi-stack me-1"></i>Estibas</span>
+            <span class="detail-value">{{_trabajoSeleccionado?.Estibas ? 'Sí' : 'No'}}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><i class="bi bi-basket me-1"></i>Comestibles</span>
+            <span class="detail-value">{{_trabajoSeleccionado?.TransporteComestibles ? 'Sí' : 'No'}}</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-cit btn-cit-primary" (click)="ConfirmarTrabajo()">
+          <i class="bi bi-check-circle me-1"></i> Confirmar Trabajo
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

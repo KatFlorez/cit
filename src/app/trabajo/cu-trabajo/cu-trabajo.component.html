@@ -1,0 +1,110 @@
+<form class="cu-form">
+
+  <div class="cu-row">
+    <div class="mb-3">
+      <label for="idCliente" class="form-label">
+        <i class="bi bi-person me-1"></i>ID Cliente
+      </label>
+      <input type="text" *ngIf="trabajo" class="form-control" id="idCliente" name="idCliente"
+        placeholder="ID del cliente" [(ngModel)]="trabajo.idCliente">
+    </div>
+    <div class="mb-3">
+      <label for="idTransportista" class="form-label">
+        <i class="bi bi-truck me-1"></i>ID Transportista
+      </label>
+      <input type="text" *ngIf="trabajo" class="form-control" id="idTransportista" name="idTransportista"
+        placeholder="ID del transportista" [(ngModel)]="trabajo.idTransportista">
+    </div>
+  </div>
+
+  <div class="cu-row">
+    <div class="mb-3">
+      <label for="lugarOrigen" class="form-label">
+        <i class="bi bi-geo-alt me-1 text-success"></i>Origen
+      </label>
+      <input type="text" *ngIf="trabajo" class="form-control" id="lugarOrigen" name="lugarOrigen"
+        placeholder="Ciudad de origen" [(ngModel)]="trabajo.lugarOrigen">
+    </div>
+    <div class="mb-3">
+      <label for="lugarDestino" class="form-label">
+        <i class="bi bi-geo-alt-fill me-1 text-danger"></i>Destino
+      </label>
+      <input type="text" *ngIf="trabajo" class="form-control" id="lugarDestino" name="lugarDestino"
+        placeholder="Ciudad de destino" [(ngModel)]="trabajo.lugarDestino">
+    </div>
+  </div>
+
+  <div class="cu-row">
+    <div class="mb-3">
+      <label for="fechaRecogida" class="form-label">
+        <i class="bi bi-calendar me-1"></i>Fecha de Recogida
+      </label>
+      <input class="form-control" id="fechaRecogida" type="datetime-local" *ngIf="trabajo"
+        name="fechaRecogida"
+        [ngModel]="formatDateTimeLocal(trabajo.fechaRecogida)"
+        (ngModelChange)="updateDate($event)">
+    </div>
+    <div class="mb-3">
+      <label for="fechaEntrega" class="form-label">
+        <i class="bi bi-calendar-check me-1"></i>Fecha de Entrega
+      </label>
+      <input class="form-control" id="fechaEntrega" type="datetime-local" *ngIf="trabajo"
+        name="fechaEntrega"
+        [ngModel]="formatDateTimeLocal(trabajo.fechaEntrega)"
+        (ngModelChange)="updateDate($event)">
+    </div>
+  </div>
+
+  <div class="cu-row">
+    <div class="mb-3">
+      <label for="TipoCamionRequerido" class="form-label">
+        <i class="bi bi-truck-front me-1"></i>Tipo de Camión
+      </label>
+      <input type="text" *ngIf="trabajo" class="form-control" id="TipoCamionRequerido"
+        name="TipoCamionRequerido" placeholder="Ej: Furgón, Plataforma..."
+        [(ngModel)]="trabajo.TipoCamionRequerido">
+    </div>
+    <div class="mb-3">
+      <label for="pesoxCarga" class="form-label">
+        <i class="bi bi-box-seam me-1"></i>Peso de Carga (Ton)
+      </label>
+      <input type="number" *ngIf="trabajo" class="form-control" id="pesoxCarga" name="pesoxCarga"
+        placeholder="0.0" [(ngModel)]="trabajo.PesoCarga">
+    </div>
+  </div>
+
+  <div class="cu-row cu-toggles">
+    <div class="cu-toggle-item">
+      <label class="cu-toggle-label">
+        <i class="bi bi-basket me-1"></i>¿Transporta comestibles?
+      </label>
+      <div class="cu-toggle-options" *ngIf="trabajo">
+        <label class="cu-radio" [class.cu-radio-active]="trabajo.TransporteComestibles === true">
+          <input type="radio" name="comestibles" [value]="true" [(ngModel)]="trabajo.TransporteComestibles">
+          Sí
+        </label>
+        <label class="cu-radio" [class.cu-radio-active]="trabajo.TransporteComestibles === false">
+          <input type="radio" name="comestibles" [value]="false" [(ngModel)]="trabajo.TransporteComestibles">
+          No
+        </label>
+      </div>
+    </div>
+
+    <div class="cu-toggle-item">
+      <label class="cu-toggle-label">
+        <i class="bi bi-stack me-1"></i>¿Requiere estibas?
+      </label>
+      <div class="cu-toggle-options" *ngIf="trabajo">
+        <label class="cu-radio" [class.cu-radio-active]="trabajo.Estibas === true">
+          <input type="radio" name="estibas" [value]="true" [(ngModel)]="trabajo.Estibas">
+          Sí
+        </label>
+        <label class="cu-radio" [class.cu-radio-active]="trabajo.Estibas === false">
+          <input type="radio" name="estibas" [value]="false" [(ngModel)]="trabajo.Estibas">
+          No
+        </label>
+      </div>
+    </div>
+  </div>
+
+</form>

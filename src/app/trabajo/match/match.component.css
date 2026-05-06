@@ -1,0 +1,185 @@
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css");
+
+/* ── Job cards ─────────────────────────────────────── */
+.job-card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 2px 8px rgba(22,48,87,0.06);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.job-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(22,48,87,0.12);
+}
+
+/* Header */
+.job-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 1.25rem 0.875rem;
+}
+
+.job-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #163057 0%, #1B4FB8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.job-header-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.job-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1E293B;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.job-id {
+  font-size: 0.75rem;
+  color: #94A3B8;
+}
+
+.job-status-badge {
+  background: #DCFCE7;
+  color: #16A34A;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Route */
+.job-route {
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid #F1F5F9;
+  border-bottom: 1px solid #F1F5F9;
+  background: #F8FAFC;
+}
+
+.route-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.2rem 0;
+}
+
+.route-point > i {
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.origin-dot      { color: #16A34A; }
+.destination-dot { color: #DC2626; }
+
+.route-label {
+  display: block;
+  font-size: 0.68rem;
+  color: #94A3B8;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.route-value {
+  display: block;
+  font-size: 0.875rem;
+  color: #1E293B;
+  font-weight: 500;
+}
+
+.route-line {
+  height: 1px;
+  background: linear-gradient(90deg, #16A34A, #DC2626);
+  margin: 0.2rem 0 0.2rem 0.5rem;
+  opacity: 0.25;
+}
+
+/* Meta */
+.job-meta {
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  gap: 1.25rem;
+}
+
+.job-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+.job-meta-item i { color: #94A3B8; }
+
+/* Footer */
+.job-card-footer {
+  padding: 0.75rem 1.25rem 1.25rem;
+  margin-top: auto;
+}
+
+/* ── Modal detail list ─────────────────────────────── */
+.detail-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid #F1F5F9;
+  font-size: 0.875rem;
+}
+
+.detail-row:last-child { border-bottom: none; }
+
+.detail-label {
+  color: #6B7280;
+  font-weight: 500;
+}
+
+.detail-value {
+  color: #1E293B;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* ── Empty state ───────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 5rem 2rem;
+  color: #94A3B8;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.empty-state h5 { color: #475569; margin-bottom: 0.5rem; }
+.empty-state p  { font-size: 0.875rem; margin: 0; }

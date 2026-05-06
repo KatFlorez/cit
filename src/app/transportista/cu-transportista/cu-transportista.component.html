@@ -1,0 +1,79 @@
+<form class="cu-form">
+
+  <div class="cu-row">
+    <div class="mb-3">
+      <label for="nombre" class="form-label">
+        <i class="bi bi-person me-1"></i>Nombre
+      </label>
+      <input type="text" *ngIf="transportista" class="form-control" id="nombre" name="nombre"
+        placeholder="Nombre completo" [(ngModel)]="transportista.Nombre">
+    </div>
+    <div class="mb-3">
+      <label for="email" class="form-label">
+        <i class="bi bi-envelope me-1"></i>Email
+      </label>
+      <input type="email" *ngIf="transportista" class="form-control" id="email" name="email"
+        placeholder="correo@ejemplo.com" [(ngModel)]="transportista.Email">
+    </div>
+  </div>
+
+  <div class="cu-row">
+    <div class="mb-3">
+      <label for="telefono" class="form-label">
+        <i class="bi bi-telephone me-1"></i>Teléfono
+      </label>
+      <input type="tel" *ngIf="transportista" class="form-control" id="telefono" name="telefono"
+        placeholder="+57 300 000 0000" [(ngModel)]="transportista.Telefono">
+    </div>
+    <div class="mb-3">
+      <label for="tipoCamion" class="form-label">
+        <i class="bi bi-truck-front me-1"></i>Tipo de Camión
+      </label>
+      <input type="text" *ngIf="transportista" class="form-control" id="tipoCamion" name="tipoCamion"
+        placeholder="Ej: Furgón, Plataforma..." [(ngModel)]="transportista.TipoCamion">
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="capacidad" class="form-label">
+      <i class="bi bi-box-seam me-1"></i>Capacidad de Carga (Ton)
+    </label>
+    <input type="number" *ngIf="transportista" class="form-control" id="capacidad" name="capacidad"
+      placeholder="0.0" [(ngModel)]="transportista.CapacidadCarga">
+  </div>
+
+  <div class="cu-row cu-toggles">
+    <div class="cu-toggle-item">
+      <label class="cu-toggle-label">
+        <i class="bi bi-basket me-1"></i>¿Transporta comestibles?
+      </label>
+      <div class="cu-toggle-options" *ngIf="transportista">
+        <label class="cu-radio" [class.cu-radio-active]="transportista.TransporteComestibles === true">
+          <input type="radio" name="comestibles" [value]="true" [(ngModel)]="transportista.TransporteComestibles">
+          Sí
+        </label>
+        <label class="cu-radio" [class.cu-radio-active]="transportista.TransporteComestibles === false">
+          <input type="radio" name="comestibles" [value]="false" [(ngModel)]="transportista.TransporteComestibles">
+          No
+        </label>
+      </div>
+    </div>
+
+    <div class="cu-toggle-item">
+      <label class="cu-toggle-label">
+        <i class="bi bi-stack me-1"></i>¿Maneja estibas?
+      </label>
+      <div class="cu-toggle-options" *ngIf="transportista">
+        <label class="cu-radio" [class.cu-radio-active]="transportista.Estibas === true">
+          <input type="radio" name="estibas" [value]="true" [(ngModel)]="transportista.Estibas">
+          Sí
+        </label>
+        <label class="cu-radio" [class.cu-radio-active]="transportista.Estibas === false">
+          <input type="radio" name="estibas" [value]="false" [(ngModel)]="transportista.Estibas">
+          No
+        </label>
+      </div>
+    </div>
+  </div>
+
+</form>

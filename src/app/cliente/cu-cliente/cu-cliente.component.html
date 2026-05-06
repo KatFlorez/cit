@@ -1,0 +1,27 @@
+<form class="cu-form">
+
+  <div class="mb-3">
+    <label for="nombre" class="form-label">
+      <i class="bi bi-person me-1"></i>Nombre
+    </label>
+    <input type="text" *ngIf="cliente" class="form-control" id="nombre" name="nombre"
+      placeholder="Nombre completo del cliente" [(ngModel)]="cliente.Nombre">
+  </div>
+
+  <div class="mb-3">
+    <label for="email" class="form-label">
+      <i class="bi bi-envelope me-1"></i>Email
+    </label>
+    <input type="email" *ngIf="cliente" class="form-control" id="email" name="email"
+      placeholder="correo@ejemplo.com" [(ngModel)]="cliente.Email">
+  </div>
+
+  <div class="mb-3">
+    <label for="telefono" class="form-label">
+      <i class="bi bi-telephone me-1"></i>Teléfono
+    </label>
+    <input type="tel" *ngIf="cliente" class="form-control" id="telefono" name="telefono"
+      placeholder="+57 300 000 0000" [(ngModel)]="cliente.Telefono">
+  </div>
+
+</form>

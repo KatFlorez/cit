@@ -1,0 +1,39 @@
+<div class="login-container">
+  <img src="assets/img/loginImagen.png" class="login-bg" alt="background" />
+  <div class="login-overlay"></div>
+
+  <div class="login-card">
+    <!-- Logo / brand -->
+    <div class="login-brand">
+      <img src="assets/img/main-icon.png" alt="CIT icon" />
+      <span>CIT</span>
+    </div>
+
+    <h2 class="login-title">Iniciar Sesión</h2>
+    <p class="login-subtitle">Conectividad Intermediaria de Transporte</p>
+
+    <form #LoginForm="ngForm" (ngSubmit)="login()" autocomplete="off">
+      <div class="form-group mb-3">
+        <label for="usr" class="form-label">Usuario</label>
+        <div class="input-wrapper">
+          <i class="bi bi-person input-icon"></i>
+          <input type="text" id="usr" name="usr" required [(ngModel)]="usr"
+            class="form-control login-input" placeholder="Ingresa tu usuario" />
+        </div>
+      </div>
+
+      <div class="form-group mb-4">
+        <label for="pwd" class="form-label">Contraseña</label>
+        <div class="input-wrapper">
+          <i class="bi bi-lock input-icon"></i>
+          <input type="password" id="pwd" name="pwd" required [(ngModel)]="pwd"
+            class="form-control login-input" placeholder="Ingresa tu contraseña" />
+        </div>
+      </div>
+
+      <button type="submit" class="btn login-btn">
+        <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar Sesión
+      </button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,89 @@
+<div class="cit-page">
+
+  <!-- Banner -->
+  <div class="cit-banner">
+    <div>
+      <h2><i class="bi bi-people me-2"></i>Clientes</h2>
+      <p>Gestiona los clientes registrados en la plataforma</p>
+    </div>
+    <button class="btn-cit btn-cit-light" (click)="NuevoCliente()">
+      <i class="bi bi-person-plus"></i> Nuevo Cliente
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div class="d-flex justify-content-center py-5" *ngIf="isLoading">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <div class="cit-empty" *ngIf="!isLoading && VectorClientes.length === 0">
+    <i class="bi bi-people cit-empty-icon"></i>
+    <h5>No hay clientes registrados</h5>
+    <p>Aún no se han agregado clientes a la plataforma.</p>
+    <button class="btn btn-cit btn-cit-primary mt-2" (click)="NuevoCliente()">
+      <i class="bi bi-person-plus me-1"></i> Agregar primer cliente
+    </button>
+  </div>
+
+  <!-- Table card -->
+  <div class="cit-card" *ngIf="!isLoading && VectorClientes.length > 0">
+    <div class="table-responsive">
+      <table class="table cit-table mb-0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Teléfono</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let cl of VectorClientes">
+            <th>{{cl.IdCliente}}</th>
+            <td>{{cl.Nombre}}</td>
+            <td>{{cl.Email}}</td>
+            <td>{{cl.Telefono}}</td>
+            <td>
+              <button class="btn btn-cit btn-cit-warning me-1" (click)="EditarCliente(cl)">
+                <i class="bi bi-pencil-square"></i> Editar
+              </button>
+              <button class="btn btn-cit btn-cit-danger" (click)="EliminarCliente(cl)">
+                <i class="bi bi-trash3"></i> Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="modalCliente" #modalCliente data-bs-backdrop="static" data-bs-keyboard="false"
+  tabindex="-1" aria-labelledby="modalClienteLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="modalClienteLabel">
+          <i class="bi bi-person me-2"></i>
+          {{isNew ? 'Nuevo' : 'Editar'}} Cliente {{this.clienteSeleccionado?.Nombre}}
+        </h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <app-cu-cliente [cliente]="clienteSeleccionado"></app-cu-cliente>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-cit btn-cit-primary" (click)="GuardarCliente()">
+          <i class="bi bi-check-lg me-1"></i> Guardar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

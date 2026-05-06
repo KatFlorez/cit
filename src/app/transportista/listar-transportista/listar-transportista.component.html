@@ -1,0 +1,107 @@
+<div class="cit-page">
+
+  <!-- Banner -->
+  <div class="cit-banner">
+    <div>
+      <h2><i class="bi bi-truck me-2"></i>Transportistas</h2>
+      <p>Gestiona los transportistas registrados en la plataforma</p>
+    </div>
+    <button class="btn-cit btn-cit-light" (click)="NuevoTransportista()">
+      <i class="bi bi-person-plus"></i> Nuevo Transportista
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div class="d-flex justify-content-center py-5" *ngIf="isLoading">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <div class="cit-empty" *ngIf="!isLoading && VectorTransportistas.length === 0">
+    <i class="bi bi-truck cit-empty-icon"></i>
+    <h5>No hay transportistas registrados</h5>
+    <p>Aún no se han agregado transportistas a la plataforma.</p>
+    <button class="btn btn-cit btn-cit-primary mt-2" (click)="NuevoTransportista()">
+      <i class="bi bi-person-plus me-1"></i> Agregar primer transportista
+    </button>
+  </div>
+
+  <!-- Table card -->
+  <div class="cit-card" *ngIf="!isLoading && VectorTransportistas.length > 0">
+    <div class="table-responsive">
+      <table class="table cit-table mb-0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Teléfono</th>
+            <th>Tipo Camión</th>
+            <th>Capacidad (Ton)</th>
+            <th>Comestibles</th>
+            <th>Estibas</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="table-group-divider">
+          <tr *ngFor="let tr of VectorTransportistas">
+            <th>{{tr.IdTransportista}}</th>
+            <td>{{tr.Nombre}}</td>
+            <td>{{tr.Email}}</td>
+            <td>{{tr.Telefono}}</td>
+            <td>{{tr.TipoCamion}}</td>
+            <td>{{tr.CapacidadCarga}}</td>
+            <td>
+              <span class="badge rounded-pill"
+                [ngClass]="tr.TransporteComestibles ? 'bg-success' : 'bg-secondary'">
+                {{tr.TransporteComestibles ? 'Sí' : 'No'}}
+              </span>
+            </td>
+            <td>
+              <span class="badge rounded-pill"
+                [ngClass]="tr.Estibas ? 'bg-success' : 'bg-secondary'">
+                {{tr.Estibas ? 'Sí' : 'No'}}
+              </span>
+            </td>
+            <td>
+              <button class="btn btn-cit btn-cit-warning me-1" (click)="EditarTransportista(tr)">
+                <i class="bi bi-pencil-square"></i> Editar
+              </button>
+              <button class="btn btn-cit btn-cit-danger" (click)="EliminarTransportista(tr)">
+                <i class="bi bi-trash3"></i> Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="modalTransportista" #modalTransportista data-bs-backdrop="static"
+  data-bs-keyboard="false" tabindex="-1" aria-labelledby="modalTransportistaLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="modalTransportistaLabel">
+          <i class="bi bi-truck me-2"></i>
+          {{isNew ? 'Nuevo' : 'Editar'}} Transportista {{this.transportistaSeleccionado?.Nombre}}
+        </h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <app-cu-transportista [transportista]="transportistaSeleccionado"></app-cu-transportista>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-cit btn-cit-primary" (click)="GuardarTransportista()">
+          <i class="bi bi-check-lg me-1"></i> Guardar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
