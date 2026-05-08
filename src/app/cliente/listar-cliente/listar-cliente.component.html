@@ -48,12 +48,14 @@
             <td>{{cl.Email}}</td>
             <td>{{cl.Telefono}}</td>
             <td>
-              <button class="btn btn-cit btn-cit-warning me-1" (click)="EditarCliente(cl)">
-                <i class="bi bi-pencil-square"></i> Editar
-              </button>
-              <button class="btn btn-cit btn-cit-danger" (click)="EliminarCliente(cl)">
-                <i class="bi bi-trash3"></i> Eliminar
-              </button>
+              <div class="d-flex">
+                <button class="btn btn-cit btn-cit-warning me-1" (click)="EditarCliente(cl)">
+                  <i class="bi bi-pencil-square"></i> Editar
+                </button>
+                <button class="btn btn-cit btn-cit-danger" (click)="EliminarCliente(cl)">
+                  <i class="bi bi-trash3"></i> Eliminar
+                </button>
+              </div>
             </td>
           </tr>
         </tbody>
